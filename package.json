@@ -1,0 +1,15 @@
+{
+  "name": "code-connect",
+  "private": true,
+  "packageManager": "pnpm@12.30.1",
+  "scripts": {
+    "dev": "pnpm --filter @code-connect/web dev",
+    "dev:web": "pnpm --filter @code-connect/web dev",
+    "build:web": "pnpm --filter @code-connect/web build",
+    "lint:web": "pnpm --filter @code-connect/web lint",
+    "dev:api": "mvn -f apps/api/pom.xml spring-boot:run",
+    "build:api": "mvn -f apps/api/pom.xml verify",
+    "test:api": "mvn -f apps/api/pom.xml test",
+    "build": "pnpm build:web && pnpm build:api"
+  }
+}
