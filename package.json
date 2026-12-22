@@ -7,6 +7,7 @@
     "dev:web": "pnpm --filter @code-connect/web dev",
     "build:web": "pnpm --filter @code-connect/web build",
     "lint:web": "pnpm --filter @code-connect/web lint",
+    "test:web": "pnpm --filter @code-connect/web test",
     "dev:api": "mvn -f apps/api/pom.xml spring-boot:run",
     "build:api": "mvn -f apps/api/pom.xml verify",
     "test:api": "mvn -f apps/api/pom.xml test",
