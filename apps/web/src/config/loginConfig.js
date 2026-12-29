@@ -5,18 +5,37 @@ export const loginConfig = {
     imageSrc:
       '/Imagens%20Gerais/PhotoReal_a_black_woman_in_a_desk_typing_in_a_computer_wide_an_1.jpg',
     imageAlt: 'Desenvolvedora trabalhando em seu computador',
+    imageWidth: 1152,
+    imageHeight: 768,
+    imageSources: [
+      {
+        media: '(min-width: 64rem)',
+        srcSet:
+          '/Imagens%20Gerais/login-banner-864.webp 864w, /Imagens%20Gerais/login-banner-1152.webp 1152w',
+        sizes: '407px',
+      },
+      {
+        srcSet:
+          '/Imagens%20Gerais/login-banner-576.webp 576w, /Imagens%20Gerais/login-banner-864.webp 864w, /Imagens%20Gerais/login-banner-1152.webp 1152w',
+        sizes: '100vw',
+      },
+    ],
     logoSrc: '/Logo/Logo_Large.png',
     logoAlt: 'Code Connect',
+    logoWidth: 352,
+    logoHeight: 111,
+    logoSrcSet: '/Logo/logo-128.webp 128w, /Logo/logo-352.webp 352w',
+    logoSizes: '(min-width: 64rem) 127px, 176px',
   },
   formLabel: 'Acessar Code Connect',
   fields: [
     {
-      id: 'login-username',
-      name: 'username',
-      label: 'Email ou usuário',
-      type: 'text',
-      autoComplete: 'username',
-      placeholder: 'Digite seu email ou usuário',
+      id: 'login-email',
+      name: 'email',
+      label: 'Email',
+      type: 'email',
+      autoComplete: 'email',
+      placeholder: 'Digite seu email',
       required: true,
     },
     {
@@ -42,8 +61,9 @@ export const loginConfig = {
       { name: 'Google', iconSrc: '/Ícones/PNG/Google.png' },
     ],
   },
-  registerPrompt: {
+  footerPrompt: {
     message: 'Ainda não tem conta?',
     actionLabel: 'Crie seu cadastro!',
+    actionHref: '/cadastro',
   },
 }

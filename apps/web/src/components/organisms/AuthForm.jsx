@@ -8,24 +8,38 @@ function AuthForm({
   submitLabel,
   formLabel,
   onSubmit,
+  errorMessage,
+  successMessage,
+  isSubmitting = false,
 }) {
   function handleSubmit(event) {
     event.preventDefault()
-    onSubmit?.(event)
+    if (!isSubmitting) onSubmit?.(event)
   }
 
   return (
     <form
       aria-label={formLabel}
-      className='space-y-5'
+      aria-busy={isSubmitting}
+      className='auth-form flex flex-col gap-5'
       onSubmit={handleSubmit}
     >
       {fields.map((field) => (
         <FormField key={field.id} {...field} />
       ))}
       {rememberMe && <RememberRecoveryRow {...rememberMe} />}
-      <Button className='w-full' type='submit'>
-        {submitLabel}
+      {errorMessage && (
+        <p className='text-sm text-red-300' role='alert'>
+          {errorMessage}
+        </p>
+      )}
+      {successMessage && (
+        <p className='text-sm text-lime-300' role='status'>
+          {successMessage}
+        </p>
+      )}
+      <Button className='auth-submit w-full' disabled={isSubmitting} type='submit'>
+        {isSubmitting ? 'Enviando...' : submitLabel}
       </Button>
     </form>
   )

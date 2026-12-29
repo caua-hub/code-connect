@@ -2,8 +2,8 @@ import TextInput from '../atoms/TextInput'
 
 function FormField({ id, label, ...inputProps }) {
   return (
-    <div className='space-y-2'>
-      <label className='block text-sm font-medium text-slate-100' htmlFor={id}>
+    <div className='auth-field flex flex-col gap-2'>
+      <label className='auth-field-label block text-lg font-medium text-[#e1e1e1]' htmlFor={id}>
         {label}
       </label>
       <TextInput id={id} {...inputProps} />

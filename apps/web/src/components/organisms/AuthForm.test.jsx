@@ -39,4 +39,26 @@ describe('AuthForm', () => {
     expect(onSubmit).toHaveBeenCalledOnce()
     expect(onSubmit.mock.calls[0][0].defaultPrevented).toBe(true)
   })
+
+  it('shows feedback and prevents another submission while busy', () => {
+    const onSubmit = vi.fn()
+
+    render(
+      <AuthForm
+        errorMessage='Credenciais inválidas.'
+        fields={[]}
+        formLabel='Acesso'
+        isSubmitting
+        onSubmit={onSubmit}
+        submitLabel='Entrar'
+        successMessage='Cadastro realizado.'
+      />,
+    )
+
+    expect(screen.getByRole('alert')).toHaveTextContent('Credenciais inválidas.')
+    expect(screen.getByRole('status')).toHaveTextContent('Cadastro realizado.')
+    expect(screen.getByRole('button', { name: 'Enviando...' })).toBeDisabled()
+    expect(screen.getByRole('form', { name: 'Acesso' })).toHaveAttribute('aria-busy', 'true')
+    expect(onSubmit).not.toHaveBeenCalled()
+  })
 })

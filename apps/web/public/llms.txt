@@ -1,0 +1,7 @@
+# Code Connect
+
+Aplicação web com páginas públicas para acessar uma conta ou criar um cadastro.
+
+## Páginas
+- [Login](/login): interface para acessar uma conta.
+- [Cadastro](/cadastro): interface para criar uma conta.
